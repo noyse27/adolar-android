@@ -51,7 +51,8 @@ public final class AdolarScrobblerApi {
 
     /** Best-effort "now playing" signal - never queued/retried, unlike scrobbles. */
     public static void updateNowPlaying(String artist, String title, String album,
-                                         int durationSeconds, String sessionKey) throws Exception {
+                                         int durationSeconds, int year,
+                                         String sessionKey) throws Exception {
         Map<String,String> p = new LinkedHashMap<>();
         p.put("api_key", BuildConfig.ADOLAR_SCROBBLER_API_KEY);
         p.put("method", "track.updateNowPlaying");
@@ -60,6 +61,7 @@ public final class AdolarScrobblerApi {
         p.put("track", title);
         if (album != null && !album.isEmpty()) p.put("album", album);
         if (durationSeconds > 0) p.put("duration", String.valueOf(durationSeconds));
+        if (year > 0) p.put("year", String.valueOf(year));
         postSigned(p);
     }
 
@@ -75,6 +77,7 @@ public final class AdolarScrobblerApi {
             p.put("timestamp["+i+"]", String.valueOf(e.startedAtUtc / 1000L));
             if (!e.album.isEmpty()) p.put("album["+i+"]", e.album);
             if (e.durationSeconds > 0) p.put("duration["+i+"]", String.valueOf(e.durationSeconds));
+            if (e.year > 0) p.put("year["+i+"]", String.valueOf(e.year));
             p.put("chosenByUser["+i+"]", "1");
         }
         JSONObject response = postSigned(p);

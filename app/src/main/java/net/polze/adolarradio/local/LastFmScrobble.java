@@ -27,6 +27,7 @@ public class LastFmScrobble {
     @NonNull public String album = "";
     public long startedAtUtc;
     public int durationSeconds;
+    public int year;
     @NonNull public String state = PENDING;
     public int attempts;
     public String lastError;

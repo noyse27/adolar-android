@@ -20,7 +20,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase;
                 SyncReceipt.class
                 , LastFmScrobble.class
         },
-        version = 6,
+        version = 7,
         exportSchema = true
 )
 public abstract class LocalLibraryDatabase extends RoomDatabase {
@@ -108,6 +108,13 @@ public abstract class LocalLibraryDatabase extends RoomDatabase {
         }
     };
 
+    public static final Migration MIGRATION_6_7 = new Migration(6, 7) {
+        @Override public void migrate(@NonNull SupportSQLiteDatabase database) {
+            database.execSQL("ALTER TABLE `lastfm_scrobbles` ADD COLUMN `year` "
+                    + "INTEGER NOT NULL DEFAULT 0");
+        }
+    };
+
     public abstract LibraryDao libraryDao();
 
     public static LocalLibraryDatabase get(Context context) {
@@ -118,7 +125,8 @@ public abstract class LocalLibraryDatabase extends RoomDatabase {
                             context.getApplicationContext(),
                             LocalLibraryDatabase.class,
                             "adolar-next-library.db"
-                    ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
+                    ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4,
+                            MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7)
                             .addCallback(new Callback() {
                                 @Override
                                 public void onOpen(@NonNull SupportSQLiteDatabase database) {

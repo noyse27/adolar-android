@@ -1490,7 +1490,10 @@ public class AdolarMediaService extends MediaBrowserServiceCompat {
             }
             if (!adolarScrobblerSession.isEmpty()) {
                 try {
-                    AdolarScrobblerApi.updateNowPlaying(artist, title, album, durationSeconds, adolarScrobblerSession);
+                    AdolarScrobblerApi.updateNowPlaying(
+                            artist, title, album, durationSeconds, track.year,
+                            adolarScrobblerSession
+                    );
                 } catch (Exception ignored) {
                     // best-effort, see method doc
                 }
@@ -1832,6 +1835,7 @@ public class AdolarMediaService extends MediaBrowserServiceCompat {
                 scrobble.album = track.album == null ? "" : track.album;
                 scrobble.startedAtUtc = track.localStartedAtUtc;
                 scrobble.durationSeconds = (int) Math.max(0L, durationMs / 1000L);
+                scrobble.year = track.year;
                 // Last.fm and Adolar Scrobbler are mutually exclusive - only
                 // one of these two session stores is ever populated.
                 scrobble.destination = !AdolarScrobblerSessionStore.session(this).isEmpty()
